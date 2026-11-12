@@ -1,0 +1,223 @@
+{% comment %}
+  Tiered Cart Upsell
+  A generic bundle-building section for Shopify Online Store 2.0.
+
+  Related assets:
+    assets/cart-tiered-upsell.css
+    assets/cart-tiered-upsell.js
+
+  Bundle rewards are visual milestones. Actual promotional
+  pricing must be configured separately in Shopify.
+{% endcomment %}
+
+{% liquid
+  assign upsell_collection = section.settings.eligible_collection
+  assign max_items = section.settings.max_items | default: 10
+%}
+
+{{ 'cart-tiered-upsell.css' | asset_url | stylesheet_tag }}
+<script
+  src="{{ 'cart-tiered-upsell.js' | asset_url }}"
+  defer="defer"
+></script>
+
+<div
+  id="CartTieredUpsell-{{ section.id }}"
+  class="ctu"
+  data-ctu-root
+  data-ctu-max="{{ max_items }}"
+  data-ctu-rewards="{{ section.settings.reward_positions | escape }}"
+  data-ctu-reward-label="{{ section.settings.reward_label | escape }}"
+  data-ctu-cart-url="{{ routes.cart_url }}"
+  data-ctu-add-url="{{ routes.cart_add_url }}"
+>
+  <div class="ctu__container">
+
+    <div class="ctu__header">
+      <div class="ctu__heading-group">
+        <span class="ctu__eyebrow">BUNDLE BUILDER</span>
+
+        <h2 class="ctu__heading">
+          {{ section.settings.heading | escape }}
+        </h2>
+
+        <p class="ctu__description">
+          {{ section.settings.description | escape }}
+        </p>
+      </div>
+
+      <span class="ctu__counter" data-ctu-count>
+        0 / {{ max_items }} items
+      </span>
+    </div>
+
+    <div class="ctu__progress-area">
+      <p class="ctu__next-reward" data-ctu-next>
+        Build your bundle to unlock rewards.
+      </p>
+
+      <div
+        class="ctu__progress"
+        role="progressbar"
+        aria-label="Bundle progress"
+        aria-valuemin="0"
+        aria-valuemax="{{ max_items }}"
+        aria-valuenow="0"
+        data-ctu-progress
+      >
+        {% for step in (1..max_items) %}
+          <span
+            class="ctu__step"
+            data-ctu-step="{{ step }}"
+            aria-hidden="true"
+          ></span>
+        {% endfor %}
+      </div>
+    </div>
+
+    {% if upsell_collection != blank %}
+
+      <form
+        action="{{ routes.cart_add_url }}"
+        method="post"
+        class="ctu__form"
+        data-ctu-form
+      >
+        <div class="ctu__field">
+          <label
+            for="CartUpsellVariant-{{ section.id }}"
+            class="ctu__label"
+          >
+            Choose a product
+          </label>
+
+          <select
+            id="CartUpsellVariant-{{ section.id }}"
+            name="id"
+            class="ctu__select"
+            required
+            data-ctu-variant
+          >
+            <option value="" selected disabled>
+              Select an eligible item
+            </option>
+
+            {% for product in upsell_collection.products limit: 20 %}
+              {% for variant in product.variants %}
+                <option
+                  value="{{ variant.id }}"
+                  data-ctu-product-id="{{ product.id }}"
+                  {% unless variant.available %}
+                    disabled
+                  {% endunless %}
+                >
+                  {{ product.title | escape }}
+
+                  {% unless variant.title == 'Default Title' %}
+                    - {{ variant.title | escape }}
+                  {% endunless %}
+
+                  - {{ variant.price | money | strip_html | escape }}
+
+                  {% unless variant.available %}
+                    (Sold out)
+                  {% endunless %}
+                </option>
+              {% endfor %}
+            {% endfor %}
+          </select>
+        </div>
+
+        <input
+          type="hidden"
+          name="quantity"
+          value="1"
+        >
+
+        <button
+          type="submit"
+          name="add"
+          class="ctu__button"
+          data-ctu-submit
+        >
+          Add to bundle
+        </button>
+      </form>
+
+      <p
+        class="ctu__feedback"
+        role="status"
+        aria-live="polite"
+        data-ctu-status
+      ></p>
+
+    {% else %}
+
+      <p class="ctu__notice">
+        Select an eligible product collection in the
+        theme editor to enable the bundle builder.
+      </p>
+
+    {% endif %}
+
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Tiered cart upsell",
+  "tag": "section",
+  "class": "section",
+  "limit": 1,
+  "enabled_on": {
+    "templates": ["cart"]
+  },
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Build your bundle"
+    },
+    {
+      "type": "text",
+      "id": "description",
+      "label": "Description",
+      "default": "Add eligible products and unlock bundle rewards."
+    },
+    {
+      "type": "collection",
+      "id": "eligible_collection",
+      "label": "Eligible product collection",
+      "info": "Products from this collection appear in the bundle selector."
+    },
+    {
+      "type": "range",
+      "id": "max_items",
+      "label": "Maximum bundle items",
+      "min": 3,
+      "max": 10,
+      "step": 1,
+      "default": 10
+    },
+    {
+      "type": "text",
+      "id": "reward_positions",
+      "label": "Reward milestones",
+      "default": "3,5,7,9,10",
+      "info": "Comma-separated item positions. Configure actual discounts separately."
+    },
+    {
+      "type": "text",
+      "id": "reward_label",
+      "label": "Milestone label",
+      "default": "REWARD"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Tiered cart upsell"
+    }
+  ]
+}
+{% endschema %}
