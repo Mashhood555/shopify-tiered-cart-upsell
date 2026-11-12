@@ -1,0 +1,418 @@
+/*
+ * Tiered Cart Upsell
+ * Responsive styles for a reusable Shopify cart bundle builder.
+ *
+ * No external fonts, images, frameworks, or dependencies.
+ */
+
+.ctu {
+  --ctu-surface: #ffffff;
+  --ctu-text: #1e293b;
+  --ctu-muted: #526176;
+  --ctu-border: #dce2eb;
+  --ctu-accent: #4f46e5;
+  --ctu-accent-hover: #4338ca;
+  --ctu-accent-soft: #eef2ff;
+  --ctu-empty: #e8edf4;
+  --ctu-reward: #fff1d6;
+  --ctu-reward-text: #8a4b08;
+  --ctu-reward-earned: #b45309;
+  --ctu-danger: #b42318;
+
+  width: 100%;
+  padding: clamp(1rem, 3vw, 2.5rem) 1rem;
+  color: var(--ctu-text);
+  font-family: inherit;
+}
+
+.ctu,
+.ctu *,
+.ctu *::before,
+.ctu *::after {
+  box-sizing: border-box;
+}
+
+/* Main component card */
+
+.ctu__container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: clamp(1.25rem, 3.5vw, 3rem);
+  background: var(--ctu-surface);
+  border: 1px solid var(--ctu-border);
+  border-radius: 1.25rem;
+  box-shadow: 0 12px 36px rgb(30 41 59 / 5%);
+}
+
+/* Heading and item counter */
+
+.ctu__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+}
+
+.ctu__heading-group {
+  flex: 1 1 320px;
+  min-width: 0;
+}
+
+.ctu__eyebrow {
+  display: inline-block;
+  margin-bottom: 0.7rem;
+  color: var(--ctu-accent);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  line-height: 1.4;
+}
+
+.ctu__heading {
+  margin: 0;
+  color: var(--ctu-text);
+  font-family: inherit;
+  font-size: clamp(1.75rem, 3vw, 2.75rem);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+}
+
+.ctu__description {
+  max-width: 650px;
+  margin: 0.85rem 0 0;
+  color: var(--ctu-muted);
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.ctu__counter {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.5rem;
+  padding: 0.5rem 0.9rem;
+  border: 1px solid #c7d2fe;
+  border-radius: 999px;
+  background: var(--ctu-accent-soft);
+  color: #3730a3;
+  font-size: 0.875rem;
+  font-weight: 700;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Bundle progress */
+
+.ctu__progress-area {
+  margin-top: 2rem;
+}
+
+.ctu__next-reward {
+  margin: 0 0 0.9rem;
+  color: var(--ctu-text);
+  font-size: 0.975rem;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.ctu__progress {
+  display: flex;
+  width: 100%;
+  gap: 0.45rem;
+}
+
+.ctu__step {
+  display: flex;
+  flex: 1 1 0;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  min-height: 2.3rem;
+  padding: 0.3rem 0.15rem;
+  overflow: hidden;
+
+  border: 1px solid transparent;
+  border-radius: 0.45rem;
+
+  background: var(--ctu-empty);
+  color: var(--ctu-muted);
+
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.015em;
+  line-height: 1.2;
+  text-align: center;
+  white-space: nowrap;
+
+  transition:
+    background-color 180ms ease,
+    border-color 180ms ease,
+    color 180ms ease;
+}
+
+/* Completed regular steps */
+
+.ctu__step--filled {
+  background: var(--ctu-accent);
+  border-color: var(--ctu-accent);
+  color: #ffffff;
+}
+
+/* Future reward positions */
+
+.ctu__step--reward {
+  background: var(--ctu-reward);
+  border-color: #f4d3a2;
+  color: var(--ctu-reward-text);
+}
+
+/* Reward positions already reached */
+
+.ctu__step--reward.ctu__step--earned {
+  background: var(--ctu-reward-earned);
+  border-color: var(--ctu-reward-earned);
+  color: #ffffff;
+}
+
+/* Product selection form */
+
+.ctu__form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+.ctu__field {
+  min-width: 0;
+}
+
+.ctu__label {
+  display: block;
+  margin-bottom: 0.65rem;
+  color: var(--ctu-text);
+  font-size: 0.9rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.ctu__select {
+  display: block;
+  width: 100%;
+  min-height: 3.4rem;
+  margin: 0;
+  padding: 0.8rem 1rem;
+
+  border: 1px solid var(--ctu-border);
+  border-radius: 0.65rem;
+
+  background: #ffffff;
+  color: var(--ctu-text);
+
+  font-family: inherit;
+  font-size: 1rem;
+  line-height: 1.4;
+
+  cursor: pointer;
+  transition:
+    border-color 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.ctu__select:hover {
+  border-color: #a5b4fc;
+}
+
+.ctu__select:focus-visible {
+  outline: 2px solid var(--ctu-accent);
+  outline-offset: 3px;
+}
+
+.ctu__select:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Add to bundle button */
+
+.ctu__button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  min-height: 3.4rem;
+  min-width: 175px;
+  padding: 0.8rem 1.5rem;
+
+  border: 1px solid var(--ctu-accent);
+  border-radius: 0.65rem;
+
+  background: var(--ctu-accent);
+  color: #ffffff;
+
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 700;
+  line-height: 1.4;
+  text-align: center;
+  text-decoration: none;
+
+  cursor: pointer;
+  transition:
+    background-color 180ms ease,
+    border-color 180ms ease,
+    transform 180ms ease;
+}
+
+.ctu__button:hover:not(:disabled) {
+  background: var(--ctu-accent-hover);
+  border-color: var(--ctu-accent-hover);
+  transform: translateY(-1px);
+}
+
+.ctu__button:focus-visible {
+  outline: 2px solid var(--ctu-accent);
+  outline-offset: 3px;
+}
+
+.ctu__button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Feedback and validation messages */
+
+.ctu__feedback {
+  min-height: 1.5rem;
+  margin: 1rem 0 0;
+  color: var(--ctu-muted);
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.ctu__feedback--error {
+  color: var(--ctu-danger);
+}
+
+/* Empty configuration notice */
+
+.ctu__notice {
+  margin: 1.75rem 0 0;
+  padding: 1rem 1.25rem;
+
+  border: 1px solid #f4d3a2;
+  border-radius: 0.65rem;
+
+  background: #fff9ed;
+  color: #7c4a12;
+
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+/* Tablet and mobile */
+
+@media screen and (max-width: 749px) {
+  .ctu__container {
+    padding: 1.5rem;
+    border-radius: 1rem;
+  }
+
+  .ctu__header {
+    gap: 1rem;
+  }
+
+  .ctu__heading-group {
+    flex-basis: 100%;
+  }
+
+  .ctu__progress-area {
+    margin-top: 1.5rem;
+  }
+
+  .ctu__progress {
+    gap: 0.3rem;
+  }
+
+  .ctu__step {
+    min-height: 2rem;
+    border-radius: 0.3rem;
+  }
+
+  .ctu__form {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+    margin-top: 1.5rem;
+  }
+
+  .ctu__button {
+    width: 100%;
+  }
+}
+
+/* Smaller mobile devices */
+
+@media screen and (max-width: 480px) {
+  .ctu {
+    padding: 1rem 0.75rem;
+  }
+
+  .ctu__container {
+    padding: 1.25rem 1rem;
+  }
+
+  .ctu__heading {
+    font-size: 1.75rem;
+  }
+
+  .ctu__description {
+    font-size: 0.925rem;
+  }
+
+  .ctu__counter {
+    font-size: 0.8rem;
+  }
+
+  .ctu__next-reward {
+    font-size: 0.875rem;
+  }
+
+  .ctu__step {
+    min-height: 1.8rem;
+    padding: 0.2rem;
+    font-size: 0;
+  }
+
+  /* Compact reward symbols instead of long labels */
+
+  .ctu__step--reward::after {
+    content: "\2605";
+    font-size: 0.85rem;
+    line-height: 1;
+  }
+
+  .ctu__select,
+  .ctu__button {
+    min-height: 3.2rem;
+    font-size: 0.925rem;
+  }
+}
+
+/* Respect reduced-motion preferences */
+
+@media (prefers-reduced-motion: reduce) {
+  .ctu__step,
+  .ctu__select,
+  .ctu__button {
+    transition: none;
+  }
+
+  .ctu__button:hover:not(:disabled) {
+    transform: none;
+  }
+}
